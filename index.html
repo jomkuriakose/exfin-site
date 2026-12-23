@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExFin: your money, nobody else’s business</title>
+<meta name="description" content="A free money tracker that splits bills, plans ahead and works offline. Everything it saves is encrypted on your own device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#004f46">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ExFin: your money, nobody else’s business">
+<meta property="og:description" content="Track it, split it, plan it. Free, private and offline.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="brand" href="#main"><img src="icon.svg" alt="" width="36" height="36">ExFin</a>
+  <nav aria-label="On this page">
+    <a href="#split">Split</a><a href="#see">See</a><a href="#looks">Looks</a><a href="#private">Privacy</a><a href="#all">Features</a>
+  </nav>
+  <a class="btn small" href="https://exfin.pages.dev/">Open ExFin</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="words">
+    <h1>Your money. Nobody else’s business.</h1>
+    <p class="lead">ExFin tracks what you spend, splits the bill with friends and shows what’s coming. It is free, works without internet, and encrypts everything on your own device.</p>
+    <p class="cta"><a class="btn" href="https://exfin.pages.dev/">Start now, no sign-up</a><a class="quiet" href="#split">Split a bill first</a></p>
+    <ul class="facts"><li>No ads</li><li>No tracking</li><li>Phone and computer</li></ul>
+  </div>
+  <div class="stage">
+    <svg class="pie" viewBox="0 0 600 600" aria-hidden="true">
+      <path class="rest" d="M290 310V50a260 260 0 1 0 260 260z"/>
+      <path class="shade" d="M290 310h260a260 260 0 0 1-444 184z"/>
+      <path class="slice" d="M330 270V20a250 250 0 0 1 250 250z"/>
+    </svg>
+    <div class="phone"><img src="img/d-exfin.webp" width="780" height="1600" alt="ExFin’s home screen: net worth with a chart, and this month’s income and spending" fetchpriority="high"></div>
+    <p class="chip one"><b>₹14,630</b> friends owe you</p>
+    <p class="chip two"><b>₹51,210</b> left this month</p>
+  </div>
+</section>
+
+<section class="split" id="split">
+  <div class="head">
+    <h2>Who had the lobster?</h2>
+    <p>Press the names to say who shared what. ExFin spreads tax and tip fairly, so nobody pays for a lobster they only looked at.</p>
+  </div>
+  <div class="table">
+    <div class="bill">
+      <div class="top"><strong>Beach shack dinner</strong><span>You paid</span></div>
+      <div id="items"></div>
+      <dl><div><dt>Tax and tip, 15%</dt><dd id="extra"></dd></div><div class="sum"><dt>Total</dt><dd id="total"></dd></div></dl>
+    </div>
+    <div class="cut">
+      <svg id="cut" viewBox="-130 -130 260 260" role="img" aria-label="The bill as a pie, one slice for each person"></svg>
+      <ul id="owes" aria-live="polite"></ul>
+    </div>
+  </div>
+  <p class="after">In ExFin you can also split equally, by amount, percent, shares or adjustment. Friends don’t need an account, and <b>Settle up</b> works out who should pay whom.</p>
+</section>
+
+<section class="see" id="see">
+  <h2>Oh. So that’s where it went.</h2>
+  <div class="grid">
+    <article class="a wide">
+      <div><h3>A whole year at a glance</h3><p>Every day gets a colour by what you spent. The darker the day, the better the story. Press one to see what happened.</p></div>
+      <img loading="lazy" src="img/w-transactions-view-calendar.webp" width="2560" height="1720" alt="A calendar of the year with each day coloured by spending">
+    </article>
+    <article class="b">
+      <div><h3>The trip, minus the spreadsheet</h3><p>One shared budget, what each day cost, and who owes whom.</p></div>
+      <img loading="lazy" src="img/p-shared-goa.webp" width="780" height="1600" alt="A weekend trip with its budget and the cost of each day">
+    </article>
+    <article class="c">
+      <div><h3>See the squeeze before it comes</h3><p>Your balance for up to a year ahead, and which account will run low.</p></div>
+      <img loading="lazy" src="img/p-forecast.webp" width="780" height="1600" alt="A forecast of the balance for the next three months">
+    </article>
+    <article class="d">
+      <div><h3>Limits that speak up early</h3><p>A reminder when 80% of a budget is gone, not when it is all gone.</p></div>
+      <img loading="lazy" src="img/p-budgets.webp" width="780" height="1600" alt="Budgets for food, getting around and fun, with what is left of each">
+    </article>
+    <article class="e wide">
+      <div><h3>When could you stop working?</h3><p>ExFin plays your plan through 1,000 possible futures, with good and bad years. An estimate, not advice.</p></div>
+      <img loading="lazy" src="img/w-fire.webp" width="2560" height="1720" alt="A plan for stopping work early, with what to save each month">
+    </article>
+  </div>
+</section>
+
+<section class="looks" id="looks">
+  <div class="about">
+    <h2>Sixteen outfits. Same money.</h2>
+    <p>Pick one and watch it change. Every picture is the real app.</p>
+    <div id="picks" role="group" aria-label="Designs"></div>
+    <p class="note">Then mix in any of the 348 colour combinations from Sanzo Wada’s colour dictionary of the 1930s, in light or dark. These are ExFin’s own versions; the companies named have nothing to do with them.</p>
+  </div>
+  <div class="wear">
+    <div class="phone"><img id="worn" src="img/d-neo.webp" width="780" height="1600" alt=""></div>
+    <div class="tag" aria-live="polite"><strong id="lname"></strong><span id="lfrom"></span><p id="lidea"></p></div>
+  </div>
+</section>
+
+<section class="vault" id="private">
+  <div>
+    <h2>Go on, tell it a secret</h2>
+    <p>Type something. It is encrypted right here with AES-256, the same method ExFin uses for everything it saves.</p>
+    <label for="secret">What you see</label>
+    <input id="secret" autocomplete="off" maxlength="80" value="Birthday surprise for Meera, ₹4,800">
+    <p class="note">What you type stays on this page. It isn’t sent or kept.</p>
+  </div>
+  <div class="box">
+    <h3>What anyone else sees</h3>
+    <output id="cipher" for="secret"></output>
+  </div>
+  <ul class="proof">
+    <li><b>Encrypted before it is saved</b>On your device, in your backups, and on the server if you sync.</li>
+    <li><b>Twelve words, one key</b>Your recovery words open your data. We can’t, and we can’t reset them either.</li>
+    <li><b>Locked like your phone</b>Open it with a passphrase, or your fingerprint or face where the browser allows it.</li>
+  </ul>
+</section>
+
+<section class="all" id="all">
+  <h2>All of it. For nothing.</h2>
+  <div class="lists">
+    <div><h3>Every day</h3><ul><li>Ten kinds of account, in any currency</li><li>Expenses, income, refunds, transfers and loans</li><li>Photos of receipts, cropped and made smaller</li><li>Tags inside tags, and one amount over several</li><li>Rules that tag and tidy for you</li><li>List or calendar, with search and filters</li><li>Import from your bank’s CSV, OFX, QFX or QIF</li></ul></div>
+    <div><h3>With friends</h3><ul><li>Six ways to split, even item by item</li><li>Several people paying one bill</li><li>Groups, trips and shared budgets</li><li>Who should pay whom to settle up</li><li>A PDF or web page for people without ExFin</li><li>Shared editing between two ExFins, with earlier versions</li></ul></div>
+    <div><h3>Looking ahead</h3><ul><li>Budgets, and targets for saving and investing</li><li>Repeating payments, and what they cost a year</li><li>Balance forecast for up to a year</li><li>Insights by week, month and year</li><li>Investments, with return and allocation</li><li>Retirement and early retirement plans</li><li>GST records with totals</li></ul></div>
+    <div><h3>Safe and yours</h3><ul><li>Works fully offline</li><li>Encrypted sync between your devices</li><li>Backup to Google Drive, a folder or a file</li><li>App lock and recovery words</li><li>Reminders before payments are due</li><li>Export to CSV whenever you like</li><li>A basic view when you want less</li></ul></div>
+  </div>
+</section>
+
+<section class="honest">
+  <h2>What it won’t do</h2>
+  <dl>
+    <div><dt>Log in to your bank</dt><dd>You type entries or import a statement. Your bank password is never needed.</dd></div>
+    <div><dt>Fetch live prices</dt><dd>You enter share prices and exchange rates yourself.</dd></div>
+    <div><dt>Rescue lost words</dt><dd>If you lose your recovery words and your device, nobody can bring your data back.</dd></div>
+    <div><dt>Sync for everybody, yet</dt><dd>Google sign-in, needed for sync and shared editing, is still being tested with invited people. Everything on your own device works now.</dd></div>
+  </dl>
+</section>
+
+<section class="start" id="start">
+  <div>
+    <h2>Ready in less time than splitting a bill</h2>
+    <ol>
+      <li><b>Open it</b>Go to exfin.pages.dev in your browser.</li>
+      <li><b>Choose your currency</b>Then add your first account, and that’s it.</li>
+      <li><b>Keep it on your phone</b>iPhone: Share, then Add to Home Screen. Android: the Chrome menu, then Install.</li>
+    </ol>
+    <a class="btn dark" href="https://exfin.pages.dev/">Open ExFin</a>
+  </div>
+  <div class="faq">
+    <details open><summary>Is it really free?</summary><p>Yes. No ads, no paid version. If you like it, you can <a href="https://buymeacoffee.com/exfin">buy its maker a coffee</a>.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. ExFin works on your device without one. Signing in only adds sync and shared editing.</p></details>
+    <details><summary>Where is my data?</summary><p>On your device, encrypted. Copies exist only where you put them: your backups, and an encrypted one on the server if you turn on sync.</p></details>
+    <details><summary>Can I leave?</summary><p>Any time. Export your transactions as CSV, or erase everything from the device.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="#main"><img src="icon.svg" alt="" width="36" height="36">ExFin</a>
+  <nav aria-label="More"><a href="https://exfin.pages.dev/#/help">Help</a><a href="https://exfin.pages.dev/#/privacy">Privacy</a><a href="https://buymeacoffee.com/exfin">Buy a coffee</a></nav>
+  <p>People, bills and amounts in the pictures are made up. ExFin gives no financial or tax advice.</p>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>
