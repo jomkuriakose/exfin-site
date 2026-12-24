@@ -22,7 +22,8 @@ section{padding:clamp(64px,8vw,120px) var(--pad)}
 
 .nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;padding:12px var(--pad);background:var(--green);color:#fff}
 .brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;text-decoration:none}.brand img{border-radius:10px;box-shadow:0 0 0 2px #ffffff30}
-.nav nav{display:flex;gap:6px;margin-left:auto}.nav nav a{padding:10px 12px;text-decoration:none;font-weight:600;border-radius:99px}.nav nav a:hover{background:#ffffff1f}
+.nav nav{display:flex;gap:6px;margin-left:auto}.nav nav a{padding:10px 12px;text-decoration:none;font-weight:600;border-radius:99px}.nav nav a:hover,.coffee:hover{background:#ffffff1f}
+.coffee{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:2px solid #ffffff73;border-radius:99px;font-weight:600;text-decoration:none;white-space:nowrap}.nav .btn{white-space:nowrap}
 
 .hero{background:var(--green);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center;padding-block:clamp(24px,3vw,48px) 0;overflow:clip;min-height:min(860px,calc(100svh - 68px))}
 .words{padding-bottom:64px;position:relative;z-index:1}.lead{font-size:clamp(18px,1.5vw,22px);max-width:27em;margin:28px 0 32px;color:#e2f1ec}
@@ -82,7 +83,9 @@ article img{border-radius:22px 22px 0 0;box-shadow:0 -6px 40px #00000030}
 details{border-bottom:2px solid #2a0a02;padding:6px 0}summary{font-size:22px;font-weight:700;padding:12px 0;cursor:pointer}details p{padding-bottom:14px}
 footer{background:var(--deep);color:#fff;padding:40px var(--pad);display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center}footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{padding:10px 0}footer p{color:#bcd6d0;font-size:15px;flex-basis:100%}
 
-@media(max-width:1000px){.hero,.head,.table,.looks,.honest,.start{grid-template-columns:minmax(0,1fr)}.nav nav{display:none}.nav .btn{margin-left:auto}.hero{min-height:0}.words{padding-bottom:0}.stage{min-height:600px}.pie{width:min(720px,112vw)}.lists{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1000px){.hero,.head,.table,.looks,.honest,.start{grid-template-columns:minmax(0,1fr)}.nav nav{display:none}.coffee{margin-left:auto}.hero{min-height:0}.words{padding-bottom:0}.stage{min-height:600px}.pie{width:min(720px,112vw)}.lists{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:span 2}.d{grid-column:span 2;height:480px}}
 @media(max-width:700px){.vault,.proof,.honest dl,.lists,.grid{grid-template-columns:minmax(0,1fr)}.wide,.d{grid-column:auto}.wide{display:flex;padding:30px 0 0 24px;max-height:none}.wide div{padding-right:24px}.wide img{width:170%;max-width:none}article{height:500px;padding:28px 24px 0}.wide{height:auto}.vault{gap:36px}#cipher{min-height:0}.stage .phone{width:270px}.stage{min-height:530px}.one{right:0;top:12%}}
+/* Narrow phones: only the cup. Its words stay for screen readers. */
+@media(max-width:520px){.nav{gap:12px}.coffee{padding:0 9px}.coffee span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
