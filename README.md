@@ -12,6 +12,7 @@ Plain HTML, CSS and JavaScript. There is nothing to build, and nothing is loaded
 | `style.css` | How it looks |
 | `page.js` | The bill, the designs and the encryption |
 | `img/` | Pictures of the real app, with made-up people and amounts |
+| `img/coffee.svg` | The logo of Buy Me a Coffee, from their own site. It is their trademark |
 | `fonts/` | Gabarito and Figtree, under the Open Font License |
 | `_headers` | Settings for Cloudflare Pages. Other hosts ignore it |
 
