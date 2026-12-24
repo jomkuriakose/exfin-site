@@ -26,4 +26,4 @@ rm -rf /tmp/exfin-site && mkdir /tmp/exfin-site && git archive HEAD | tar -x -C 
 
 If the address ever changes, change it in the `og:` lines and the `canonical` line of `index.html` too.
 
-**Keep it true:** when ExFin changes, check the lists under "All of it" and "What it won't do". The second says that Google sign-in is still being tested with invited people. Change that once it is open to everybody.
+**Keep it true:** when ExFin changes, check the lists under "All of it" and "What it won't do". The second says that the administrator approves each new person. Change that if it is no longer so.
