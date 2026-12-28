@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ExFin: your money, nobody else’s business</title>
-<meta name="description" content="A free money tracker that splits bills, plans ahead and works offline. Everything it saves is encrypted on your own device.">
+<meta name="description" content="A free money tracker for you, your friends and your family. It splits bills, plans ahead and works offline. Everything it saves is encrypted on your own device.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#004f46">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
 <header class="nav">
   <a class="brand" href="#main"><img src="icon.svg" alt="" width="36" height="36">ExFin</a>
   <nav aria-label="On this page">
-    <a href="#split">Split</a><a href="#see">See</a><a href="#looks">Looks</a><a href="#private">Privacy</a><a href="#all">Features</a>
+    <a href="#split">Split</a><a href="#family">Family</a><a href="#see">See</a><a href="#looks">Looks</a><a href="#private">Privacy</a><a href="#all">Features</a>
   </nav>
   <a class="coffee" href="https://buymeacoffee.com/exfin" target="_blank" rel="noopener" aria-label="Buy me a coffee"><img src="img/coffee.svg" alt="" width="21" height="30"></a>
   <a class="btn small" href="https://exfin.pages.dev/" target="_blank" rel="noopener">Open ExFin</a>
@@ -36,7 +36,7 @@
 <section class="hero">
   <div class="words">
     <h1>Your money. Nobody else’s business.</h1>
-    <p class="lead">ExFin tracks what you spend, splits the bill with friends and shows what’s coming. It is free, works without internet, and encrypts everything on your own device.</p>
+    <p class="lead">ExFin tracks what you spend, splits bills with friends, keeps a family’s money together and shows what’s coming. It is free, works without internet, and encrypts everything on your own device.</p>
     <p class="cta"><a class="btn" href="https://exfin.pages.dev/" target="_blank" rel="noopener">Start now, no sign-up</a><a class="quiet" href="#split">Split a bill first</a></p>
     <ul class="facts"><li>No ads</li><li>No tracking</li><li>Phone and computer</li></ul>
   </div>
@@ -71,6 +71,31 @@
   <p class="after">In ExFin you can also split equally, by amount, percent, shares or adjustment. Friends don’t need an account, and <b>Settle up</b> works out who should pay whom.</p>
 </section>
 
+<section class="family" id="family">
+  <div class="head">
+    <h2>Yours, mine and ours</h2>
+    <p>Make a joint group for your family, and it pays and shares like one more person. Press the buttons to see the same month three ways.</p>
+  </div>
+  <div class="home">
+    <div class="month">
+      <div id="views" role="group" aria-label="Whose spending"></div>
+      <output id="spent" aria-live="polite"></output>
+      <ul id="rows"></ul>
+      <div class="share"><span id="part-is">Your part of what the family spends</span><div id="parts" role="group" aria-labelledby="part-is"></div></div>
+    </div>
+    <div class="phone"><img loading="lazy" src="img/p-family.webp" width="780" height="1600" alt="The page of a family in ExFin, with all that it has in its accounts and investments, and your part of it"></div>
+  </div>
+  <ul class="proof">
+    <li><b>An account for all of you</b>A joint bank account, card or cash box. Everyone sees its balance, and who put money in.</li>
+    <li><b>Budgets you keep together</b>A limit for groceries, or a target to save. It counts what all of you spend.</li>
+    <li><b>The rent, entered once</b>Repeating payments remind all of you, and ExFin adds each one only once.</li>
+    <li><b>What you own together</b>Funds, gold, the house and its loan, added up in one place, with your part of it.</li>
+    <li><b>Yours stays yours</b>The family sees what belongs to it, and never your own accounts, tags or notes.</li>
+    <li><b>Out with friends?</b>Add the family to the bill like a person. It takes one share.</li>
+  </ul>
+  <p class="after">Each of you keeps ExFin on your own phone. To see the family’s money on all of them, sign in and invite the others.</p>
+</section>
+
 <section class="see" id="see">
   <h2>Oh. So that’s where it went.</h2>
   <div class="grid">
@@ -79,7 +104,7 @@
       <img loading="lazy" src="img/w-transactions-view-calendar.webp" width="2560" height="1720" alt="A calendar of the year with each day coloured by spending">
     </article>
     <article class="b">
-      <div><h3>The trip, minus the spreadsheet</h3><p>One shared budget, what each day cost, and who owes whom.</p></div>
+      <div><h3>The trip, minus the spreadsheet</h3><p>One budget for all, what each day cost, and who owes whom. Birthdays and courses work too.</p></div>
       <img loading="lazy" src="img/p-shared-goa.webp" width="780" height="1600" alt="A weekend trip with its budget and the cost of each day">
     </article>
     <article class="c">
@@ -93,6 +118,18 @@
     <article class="e wide">
       <div><h3>When could you stop working?</h3><p>ExFin plays your plan through 1,000 possible futures, with good and bad years. An estimate, not advice.</p></div>
       <img loading="lazy" src="img/w-fire.webp" width="2560" height="1720" alt="A plan for stopping work early, with what to save each month">
+    </article>
+    <article class="f">
+      <div><h3>Small payments, added up</h3><p>What all your subscriptions and bills cost in a week, a month or a year.</p></div>
+      <img loading="lazy" src="img/p-recurring.webp" width="780" height="1600" alt="Repeating payments with what they cost together, and what is due next">
+    </article>
+    <article class="g">
+      <div><h3>Where you stand with everyone</h3><p>Friends, a landlord, the corner shop: who owes you, and whom you owe.</p></div>
+      <img loading="lazy" src="img/p-people.webp" width="780" height="1600" alt="A list of people with what each owes you or you owe them">
+    </article>
+    <article class="h">
+      <div><h3>Tax time, already sorted</h3><p>Give a payment the tag Tax, and it waits in a list for your accountant.</p></div>
+      <img loading="lazy" src="img/p-tax.webp" width="780" height="1600" alt="Income and payments of a tax year, with totals">
     </article>
   </div>
 </section>
@@ -125,17 +162,19 @@
   <ul class="proof">
     <li><b>Encrypted before it is saved</b>On your device, in your backups, and on the server if you sync.</li>
     <li><b>Twelve words, one key</b>Your recovery words open your data. We can’t, and we can’t reset them either.</li>
-    <li><b>Locked like your phone</b>Open it with a passphrase, or your fingerprint or face where the browser allows it.</li>
+    <li><b>Locked like your phone</b>Open it with a passphrase, or your fingerprint or face where the browser allows it. Step away, and it locks itself.</li>
   </ul>
 </section>
 
 <section class="all" id="all">
   <h2>All of it. For nothing.</h2>
   <div class="lists">
-    <div><h3>Every day</h3><ul><li>Ten kinds of account, in any currency</li><li>Expenses, income, refunds, transfers and loans</li><li>Photos of receipts, cropped and made smaller</li><li>Tags inside tags, and one amount over several</li><li>Rules that tag and tidy for you</li><li>List or calendar, with search and filters</li><li>Import from your bank’s CSV, OFX, QFX or QIF</li></ul></div>
-    <div><h3>With friends</h3><ul><li>Six ways to split, even item by item</li><li>Several people paying one bill</li><li>Groups, trips and shared budgets</li><li>Who should pay whom to settle up</li><li>A PDF or web page for people without ExFin</li><li>Shared editing between two ExFins, with earlier versions</li></ul></div>
-    <div><h3>Looking ahead</h3><ul><li>Budgets, and targets for saving and investing</li><li>Repeating payments, and what they cost a year</li><li>Balance forecast for up to a year</li><li>Insights by week, month and year</li><li>Investments, with return and allocation</li><li>Retirement and early retirement plans</li><li>GST records with totals</li></ul></div>
-    <div><h3>Safe and yours</h3><ul><li>Works fully offline</li><li>Encrypted sync between your devices</li><li>Backup to Google Drive, a folder or a file</li><li>App lock and recovery words</li><li>Reminders before payments are due</li><li>Export to CSV whenever you like</li><li>A basic view when you want less</li></ul></div>
+    <div><h3>Every day</h3><ul><li>Ten kinds of account, in any currency</li><li>Expenses, income, refunds, transfers and loans</li><li>One payment from several accounts, or over several tags</li><li>Tags inside tags, each with its own symbol</li><li>Photos of receipts, cropped and made smaller</li><li>Rules that tag and tidy for you</li><li>List or calendar, with search and filters</li><li>Import from your bank’s CSV, OFX, QFX or QIF</li></ul></div>
+    <div><h3>With friends</h3><ul><li>Six ways to split, even item by item</li><li>Several people paying one bill</li><li>Groups, and activities with dates and a budget</li><li>What each person owes you, in one place</li><li>Who should pay whom to settle up</li><li>A PDF or web page for people without ExFin</li><li>Shared editing between two ExFins, with earlier versions</li><li>A bell that says who changed what</li></ul></div>
+    <div><h3>As a family</h3><ul><li>A joint group that pays and shares like one person</li><li>Equal parts, or for example 60 and 40</li><li>Joint accounts, and how much each of you put in</li><li>Joint budgets, targets and categories</li><li>Joint investments, and all that you own together</li><li>Repeating payments, added once for all of you</li><li>Your spending with or without the group</li><li>Your own accounts and tags stay private</li></ul></div>
+    <div><h3>Looking ahead</h3><ul><li>Budgets, and targets for saving and investing</li><li>Repeating payments, and what they cost a year</li><li>Balance forecast for up to a year</li><li>Insights by week, month and year</li><li>Investments, with return and allocation</li><li>Retirement, and how to stop working early</li><li>Tax and GST lists for your accountant</li></ul></div>
+    <div><h3>Safe and yours</h3><ul><li>Works fully offline</li><li>Encrypted sync between your devices</li><li>A lock that closes by itself, and recovery words</li><li>Backup to Google Drive, a folder or a file</li><li>Export to CSV whenever you like</li><li>Open code, and a guide to host your own copy</li></ul></div>
+    <div><h3>Your way</h3><ul><li>Sixteen designs and 348 colour combinations, light or dark</li><li>Reminders before payments are due</li><li>Notifications, also while ExFin is closed</li><li>One search for pages, options and entries</li><li>Help for every part, and what is new after each update</li><li>Questions to an AI app about your money, if you set that up</li><li>A basic view when you want less</li></ul></div>
   </div>
 </section>
 
@@ -145,7 +184,9 @@
     <div><dt>Log in to your bank</dt><dd>You type entries or import a statement. Your bank password is never needed.</dd></div>
     <div><dt>Fetch live prices</dt><dd>You enter share prices and exchange rates yourself.</dd></div>
     <div><dt>Rescue lost words</dt><dd>If you lose your recovery words and your device, nobody can bring your data back.</dd></div>
-    <div><dt>Sync without approval</dt><dd>Sync and shared editing need a Google sign-in, and the administrator approves each new person. Everything on your own device works without it.</dd></div>
+    <div><dt>Sync without approval</dt><dd>Sync and shared editing need a Google sign-in. The administrator approves new people, and those the administrator invites can start at once. Everything on your own device works without it.</dd></div>
+    <div><dt>Move your money</dt><dd>It notes that somebody paid you back. The payment itself happens at your bank.</dd></div>
+    <div><dt>Do your taxes</dt><dd>It gathers what your accountant asks for. It works out no tax and files nothing.</dd></div>
   </dl>
 </section>
 
@@ -162,15 +203,17 @@
   <div class="faq">
     <details open><summary>Is it really free?</summary><p>Yes. No ads, no paid version. If you like it, you can <a href="https://buymeacoffee.com/exfin" target="_blank" rel="noopener">buy its maker a coffee</a>.</p></details>
     <details><summary>Do I need an account?</summary><p>No. ExFin works on your device without one. Signing in only adds sync and shared editing.</p></details>
+    <details><summary>Can my family use it together?</summary><p>Yes. Each of you signs in on your own phone, one of you makes a joint group and invites the others. They see what belongs to the group, and nothing else of yours.</p></details>
     <details><summary>Where is my data?</summary><p>On your device, encrypted. Copies exist only where you put them: your backups, and an encrypted one on the server if you turn on sync.</p></details>
     <details><summary>Can I leave?</summary><p>Any time. Export your transactions as CSV, or erase everything from the device.</p></details>
+    <details><summary>Can I check how it works?</summary><p>Yes. The <a href="https://github.com/jomkuriakose/exfin" target="_blank" rel="noopener">code is on GitHub</a>, under the MIT licence, with a guide for running your own copy.</p></details>
   </div>
 </section>
 </main>
 
 <footer>
   <a class="brand" href="#main"><img src="icon.svg" alt="" width="36" height="36">ExFin</a>
-  <nav aria-label="More"><a href="https://exfin.pages.dev/#/help" target="_blank" rel="noopener">Help</a><a href="https://exfin.pages.dev/#/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://buymeacoffee.com/exfin" target="_blank" rel="noopener">Buy a coffee</a></nav>
+  <nav aria-label="More"><a href="https://exfin.pages.dev/#/help" target="_blank" rel="noopener">Help</a><a href="https://exfin.pages.dev/#/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://github.com/jomkuriakose/exfin" target="_blank" rel="noopener">Code</a><a href="https://buymeacoffee.com/exfin" target="_blank" rel="noopener">Buy a coffee</a></nav>
   <p>People, bills and amounts in the pictures are made up. ExFin gives no financial or tax advice.</p>
 </footer>
 <script src="page.js"></script>

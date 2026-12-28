@@ -1,4 +1,4 @@
-/* The three things to play with: the bill, the designs and the encryption. Nothing is loaded or sent. */
+/* The four things to play with: the bill, the family, the designs and the encryption. Nothing is loaded or sent. */
 {
   const $ = id => document.getElementById(id);
   const rupees = n => '₹' + Math.round(n).toLocaleString('en-IN');
@@ -77,6 +77,55 @@
     }),
   );
   cut();
+
+  /* ---- A family's month, seen three ways, with the names and the rules of the app ---- */
+  const month = [
+    { name: 'Rent', price: 32000, ours: true },
+    { name: 'Groceries', price: 14500, ours: true },
+    { name: 'School fees', price: 9000, ours: true },
+    { name: 'Running shoes', price: 3200 },
+    { name: 'Cinema', price: 600 },
+  ];
+  let part = 0.6;
+  const views = [
+    { name: 'All mine', says: 'What was only for you, and your part of the rest', counts: i => (i.ours ? part : 1) },
+    { name: 'Without group', says: 'What was only for you', counts: i => (i.ours ? 0 : 1) },
+    { name: 'Whole group', says: 'What the family spent, whoever paid', counts: i => (i.ours ? 1 : 0) },
+  ];
+  let view = views[0];
+  const most = Math.max(...month.map(i => i.price));
+  const rows = month.map(i => {
+    const bar = make('i', { className: i.ours ? 'ours' : 'own' }), amount = make('b');
+    $('rows').append(make('li', {}, make('span', { textContent: i.name }), amount, bar));
+    return { i, bar, amount };
+  });
+  const choices = (id, list, chosen, choose) =>
+    $(id).append(
+      ...list.map(([name, value]) => {
+        const b = make('button', { type: 'button', textContent: name });
+        b.setAttribute('aria-pressed', value === chosen);
+        b.onclick = () => {
+          choose(value);
+          for (const o of $(id).children) o.setAttribute('aria-pressed', o === b);
+          count();
+        };
+        return b;
+      }),
+    );
+  function count() {
+    let sum = 0;
+    for (const { i, bar, amount } of rows) {
+      const counted = i.price * view.counts(i);
+      sum += counted;
+      amount.textContent = counted ? rupees(counted) : 'not counted';
+      amount.className = counted ? '' : 'none';
+      bar.style.setProperty('--long', counted / most);
+    }
+    $('spent').replaceChildren(make('b', { textContent: rupees(sum) }), view.says);
+  }
+  choices('views', views.map(v => [v.name, v]), view, v => (view = v));
+  choices('parts', [['Half', 0.5], ['60%', 0.6]], part, p => (part = p));
+  count();
 
   /* ---- Try on a design ---- */
   const looks = [
